@@ -48,6 +48,27 @@
     
 .news-notice-row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:.75rem}.news-notice-row .flashing-notice{margin:0}.news-launch{display:inline-flex;align-items:center;gap:12px;background:#e9bb50;color:#001f3f;padding:13px 24px;border:2px solid #001f3f;border-radius:50px;font-weight:900;text-decoration:none;box-shadow:5px 5px 0 #001f3f;transition:transform .2s,box-shadow .2s}.news-launch:hover{color:#001f3f;transform:translateY(-2px);box-shadow:7px 7px 0 #001f3f}.news-launch:focus-visible,.news-link:focus-visible{outline:3px solid #008080;outline-offset:5px}
 
+
+        /* PyleaMUN 2028 preview – consistent with the 2027 teal/gold palette */
+        .pyleamun-2028-link { cursor: pointer; text-align: left; }
+        .pyleamun-2028-link:focus-visible { outline: 3px solid #b8860b; outline-offset: 2px; border-radius: 4px; }
+        .coming-soon-modal .modal-content { border: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 65px rgba(0,31,63,.24); }
+        .coming-soon-modal .modal-header { background: #001f3f; color: #fff; border-bottom: 4px solid #b8860b; padding: 1.2rem 1.5rem; }
+        .coming-soon-modal .modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%); opacity: .9; }
+        .coming-soon-modal .modal-body { padding: 2.5rem 1.75rem 2rem; text-align: center; background: #fcfbf9; }
+        .construction-icon { width: 74px; height: 74px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #008080; background: #eaf6f4; font-size: 2rem; margin-bottom: 1rem; }
+        .construction-title { color: #001f3f; font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 900; letter-spacing: .02em; margin-bottom: .75rem; }
+        .construction-description { color: #455466; max-width: 32rem; margin: 0 auto 1.65rem; line-height: 1.6; }
+        .construction-countdown-label { font-weight: 800; color: #008080; text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; margin-bottom: .9rem; }
+        .construction-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 490px; margin: 0 auto 1.15rem; }
+        .construction-clock-unit { border: 1px solid #dfebe9; border-radius: 12px; background: #fff; padding: 1rem .25rem .8rem; box-shadow: 0 3px 10px rgba(0,31,63,.045); }
+        .construction-clock-value { display: block; color: #001f3f; font-weight: 900; font-variant-numeric: tabular-nums; font-size: clamp(1.55rem, 4vw, 2.4rem); line-height: 1.1; }
+        .construction-clock-unit-label { display: block; color: #64748b; font-size: .73rem; text-transform: uppercase; letter-spacing: .03em; margin-top: .5rem; }
+        .construction-smallprint { font-size: .83rem; color: #596475; margin: .85rem 0 0; }
+        .construction-provisional { display: inline-block; max-width: 100%; margin: 0 auto 1.5rem; padding: .75rem 1.1rem; border: 2px solid #b8860b; border-radius: 10px; background: #fff8e7; color: #825300; font-size: clamp(.95rem, 2.6vw, 1.2rem); font-weight: 900; letter-spacing: .045em; line-height: 1.45; animation: p28-provisional-flash 1.6s ease-in-out infinite; }
+        @keyframes p28-provisional-flash { 0%, 100% { opacity: 1; box-shadow: 0 0 0 rgba(184,134,11,0); } 50% { opacity: .45; box-shadow: 0 0 14px rgba(184,134,11,.24); } }
+        @media (prefers-reduced-motion: reduce) { .construction-provisional { animation: none; } }
+        @media (max-width: 420px) { .coming-soon-modal .modal-body { padding: 1.6rem .85rem; } .construction-clock { gap: .3rem; } .construction-clock-unit { padding: .85rem .1rem .6rem; } .construction-clock-unit-label { font-size: .64rem; } }
 </style>
 </head>
 <body>
@@ -66,16 +87,17 @@
                     <li class="nav-item"><a class="nav-link fw-bold" href="https://pyleamun.github.io/pyleamun2026/" target="_blank">PyleaMUN 2026</a></li>
                     <li class="nav-item"><a class="nav-link fw-bold" href="https://pyleamun.github.io/pyleaMUN2027-people/" target="_blank">PyleaMUN 2027 People</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle fw-bold" href="#" id="applicationFormsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Application Forms
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" id="delegateTrainingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Delegate Training Material
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="applicationFormsDropdown">
-                            <li><a class="dropdown-item" href="https://forms.gle/MDZL5CmGniXBvH1R9" target="_blank" rel="noopener">School Registration 2027</a></li>
-                            <li><a class="dropdown-item" href="https://forms.gle/ZvzBcmChgTp762Eu5" target="_blank" rel="noopener">Student Officer Application 2027 (Round 2)</a></li>
-                            <li><a class="dropdown-item" href="https://forms.gle/w7grJKuzGUDnBhTF6" target="_blank" rel="noopener">Independent Delegate Application 2027</a></li>
-                            <li><a class="dropdown-item" href="https://forms.gle/rigB6h6wmJ3QUdDn7" target="_blank" rel="noopener">PyleaMUN Media Department Application 2027</a></li>
-                            <li><a class="dropdown-item" href="https://forms.gle/DRyJ9zKD6iDFtQUb7" target="_blank" rel="noopener">PyleaMUN Staff Department Application 2027</a></li>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="delegateTrainingDropdown">
+                            <li><a class="dropdown-item" href="https://pyleamun.github.io/delegate-handbook-2027/" target="_blank" rel="noopener noreferrer">Delegate Handbook</a></li>
                         </ul>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" class="nav-link fw-bold pyleamun-2028-link" data-bs-toggle="modal" data-bs-target="#pyleamun2028Modal" aria-haspopup="dialog" aria-controls="pyleamun2028Modal">
+                            PyleaMUN 2028
+                        </button>
                     </li>
                 </ul>
             </div>
@@ -443,6 +465,33 @@
         </div>
     </div>
 
+
+    <!-- PyleaMUN 2028 preview: intentionally no external destination until launch -->
+    <div class="modal fade coming-soon-modal" id="pyleamun2028Modal" tabindex="-1" aria-labelledby="pyleamun2028Title" aria-describedby="pyleamun2028Description">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 fw-bold" id="pyleamun2028Title">PyleaMUN 2028</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="construction-icon" aria-hidden="true"><i class="fas fa-person-digging"></i></div>
+                    <h3 class="construction-title">Under Construction</h3>
+                    <p class="construction-description" id="pyleamun2028Description">Something new is taking shape. Our PyleaMUN 2028 website is being prepared. Check back for the official launch and conference announcements.</p>
+                    <p class="construction-provisional">PROVISIONAL DATES 10-13 FEBRUARY 2028</p>
+                    <p class="construction-countdown-label">Countdown to 10 February 2028</p>
+                    <div class="construction-clock" role="timer" aria-label="Time remaining until 10 February 2028 at midnight, Athens time">
+                        <div class="construction-clock-unit"><span class="construction-clock-value" id="p28-days">--</span><span class="construction-clock-unit-label">Days</span></div>
+                        <div class="construction-clock-unit"><span class="construction-clock-value" id="p28-hours">--</span><span class="construction-clock-unit-label">Hours</span></div>
+                        <div class="construction-clock-unit"><span class="construction-clock-value" id="p28-minutes">--</span><span class="construction-clock-unit-label">Minutes</span></div>
+                        <div class="construction-clock-unit"><span class="construction-clock-value" id="p28-seconds">--</span><span class="construction-clock-unit-label">Seconds</span></div>
+                    </div>
+                    <p class="construction-smallprint" id="p28-status" aria-live="polite">Counting down to 10 February 2028 at 00:00 (Athens time). Dates are provisional.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="text-center">
         <div class="container"><p>&copy; 2027 PyleaMUN. All rights reserved.</p></div>
     </footer>
@@ -461,6 +510,26 @@
         }
         setInterval(updateCountdown, 1000);
         updateCountdown(); 
+
+        // Countdown to the provisional opening date: 10 February 2028, 00:00 in Greece (UTC+02:00).
+        const pyleamun2028Target = new Date('2028-02-10T00:00:00+02:00').getTime();
+        function updatePyleaMUN2028Countdown() {
+            const remaining = Math.max(0, pyleamun2028Target - Date.now());
+            const totalSeconds = Math.floor(remaining / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            document.getElementById('p28-days').textContent = days;
+            document.getElementById('p28-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('p28-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('p28-seconds').textContent = String(seconds).padStart(2, '0');
+            if (remaining === 0) {
+                document.getElementById('p28-status').textContent = '10 February 2028 has arrived. Conference dates remain provisional.';
+            }
+        }
+        updatePyleaMUN2028Countdown();
+        setInterval(updatePyleaMUN2028Countdown, 1000);
     </script>
 </body>
 </html>
